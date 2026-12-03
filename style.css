@@ -1,21 +1,21 @@
-/* Polices */
+/* Polices de Sidéral : Pilcrow Rounded pour les titres, Hind pour les textes */
 
 @font-face {
-  font-family: "Outfit";
-  src: url("fonts/outfit.woff2") format("woff2");
-  font-weight: 400 700;
+  font-family: "Pilcrow Rounded";
+  src: url("fonts/pilcrow-rounded.woff2") format("woff2");
+  font-weight: 400 900;
   font-display: swap;
 }
 
 @font-face {
-  font-family: "Geist Mono";
-  src: url("fonts/geist-mono.woff2") format("woff2");
-  font-weight: 400;
+  font-family: "Hind";
+  src: url("fonts/hind.woff2") format("woff2");
+  font-weight: 300 700;
   font-display: swap;
 }
 
 
-/* Couleurs, polices et tailles */
+/* Couleurs et tailles */
 
 :root {
   --bg: #000000;
@@ -23,11 +23,11 @@
   --mute: #8c8c8c;
   --line: rgb(255 255 255 / .14);
 
-  --sans: "Outfit", system-ui, sans-serif;
-  --mono: "Geist Mono", ui-monospace, monospace;
+  --title-font: "Pilcrow Rounded", system-ui, sans-serif;
+  --text-font: "Hind", system-ui, sans-serif;
 
-  --small: .875rem;
-  --base: 1rem;
+  --small: .9375rem;
+  --base: 1.0625rem;
   --large: 1.25rem;
   --title: clamp(1.75rem, 4.5vw, 2.5rem);
 }
@@ -49,7 +49,7 @@ html {
 body {
   background: var(--bg);
   color: var(--fg);
-  font-family: var(--sans);
+  font-family: var(--text-font);
   font-size: var(--base);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
@@ -78,6 +78,15 @@ a:hover {
 a:focus-visible {
   outline: 2px solid var(--fg);
   outline-offset: 3px;
+}
+
+h1,
+h2,
+h3,
+.goal,
+.big,
+nav .brand {
+  font-family: var(--title-font);
 }
 
 h2,
@@ -179,12 +188,17 @@ h1 {
 }
 
 .goal {
-  max-width: 30ch;
+  max-width: 36ch;
+  text-wrap: balance;
   margin-top: 20px;
   font-size: var(--title);
   font-weight: 600;
   letter-spacing: -.02em;
   line-height: 1.2;
+}
+
+.year {
+  white-space: nowrap;
 }
 
 .tagline {
@@ -243,8 +257,8 @@ h1 {
 .date {
   margin-bottom: 4px;
   color: var(--mute);
-  font-family: var(--mono);
   font-size: var(--small);
+  font-variant-numeric: tabular-nums;
 }
 
 .entry .meta {
